@@ -118,12 +118,10 @@
     "typescript": "^6.0.3"
   },
   "overrides": {
-    "@opentelemetry/core": "2.12.0",
-    "form-data": "4.0.6",
-    "js-yaml": "5.5.0",
-    "brace-expansion": "5.0.12",
-    "moment": "2.31.0",
-    "proxy-addr": "2.0.8"
+    "cross-spawn": "^7.1.2",
+    "@hey-api/json-schema-ref-parser": {
+      "js-yaml": "^4.3.3"
+    }
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
