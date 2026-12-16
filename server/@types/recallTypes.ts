@@ -25,15 +25,11 @@ export const RecallTypes = {
     description: '28-day fixed-term',
     fixedTerm: true,
   },
-  ...(config.featureToggles.ftr56 === 'true'
-    ? {
-        FIFTY_SIX_DAY_RECALL: {
-          code: 'FTR_56',
-          description: '56-day fixed-term',
-          fixedTerm: true,
-        } as RecallType,
-      }
-    : {}),
+  FIFTY_SIX_DAY_RECALL: {
+    code: 'FTR_56',
+    description: '56-day fixed-term',
+    fixedTerm: true,
+  },
   HDC_FOURTEEN_DAY_RECALL: {
     code: 'FTR_HDC_14',
     description: '14-day fixed-term from HDC',

@@ -58,6 +58,7 @@ describe('GET /person/:nomsId/recall/create/start', () => {
     // Given
     calculateReleaseDatesService.validateForRecordARecall.mockResolvedValue(successfulCrdsValidationResult)
     recallService.hasSentences.mockResolvedValue(true)
+    recallService.fixManyCharges.mockResolvedValue({ anyConsecutiveToFixes: false })
 
     // When
     const response = await request(app).get(`/person/${nomsId}/recall/create/start`)
@@ -80,6 +81,7 @@ describe('GET /person/:nomsId/recall/create/start', () => {
       ],
     } as RecordARecallValidationResult)
     recallService.hasSentences.mockResolvedValue(true)
+    recallService.fixManyCharges.mockResolvedValue({ anyConsecutiveToFixes: false })
 
     // When
     const response = await request(app).get(`/person/${nomsId}/recall/create/start`)
@@ -113,6 +115,7 @@ describe('GET /person/:nomsId/recall/create/start', () => {
       },
     ]
     recallService.hasSentences.mockResolvedValue(true)
+    recallService.fixManyCharges.mockResolvedValue({ anyConsecutiveToFixes: false })
 
     // When
     const response = await request(app).get(`/person/${nomsId}/recall/create/start`)
@@ -169,6 +172,7 @@ describe('GET /person/:nomsId/recall/create/start', () => {
       },
     ]
     recallService.hasSentences.mockResolvedValue(true)
+    recallService.fixManyCharges.mockResolvedValue({ anyConsecutiveToFixes: false })
 
     // When
     const response = await request(app).get(`/person/${nomsId}/recall/create/start`)
@@ -187,6 +191,7 @@ describe('GET /person/:nomsId/recall/create/start', () => {
     // Given
     calculateReleaseDatesService.validateForRecordARecall.mockResolvedValue(successfulCrdsValidationResult)
     recallService.hasSentences.mockResolvedValue(false)
+    recallService.fixManyCharges.mockResolvedValue({ anyConsecutiveToFixes: false })
 
     // When
     const response = await request(app).get(`/person/${nomsId}/recall/create/start`)
@@ -208,6 +213,7 @@ describe('GET /person/:nomsId/recall/create/start', () => {
       ],
     } as RecordARecallValidationResult)
     recallService.hasSentences.mockResolvedValue(true)
+    recallService.fixManyCharges.mockResolvedValue({ anyConsecutiveToFixes: false })
 
     // When
     const response = await request(app).get(`/person/${nomsId}/recall/create/start`)
@@ -221,7 +227,6 @@ describe('GET /person/:nomsId/recall/create/start', () => {
     // Given
     recallService.fixManyCharges.mockResolvedValue({ anyConsecutiveToFixes: true })
     recallService.hasSentences.mockResolvedValue(true)
-    config.featureToggles.checkAutomaticSentenceFix = true
     // When
     const response = await request(app).get(`/person/${nomsId}/recall/create/start`)
     // Then
