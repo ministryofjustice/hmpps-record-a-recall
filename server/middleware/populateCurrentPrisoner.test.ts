@@ -96,4 +96,16 @@ describe('populateCurrentPrisoner', () => {
     expect(prisonerSearchService.getPrisonerDetails).not.toHaveBeenCalled()
     expect(next).toHaveBeenCalledWith()
   })
+
+  it('when an error occurs getting prisoner details dont call next twice', async () => {
+    const notFound = Object.assign(new Error('Not Found'), { responseStatus: 404 })
+    prisonerSearchService.getPrisonerDetails.mockRejectedValue(notFound)
+
+    const { req, res } = createReqRes({ nomsId: 'A1234BC', username: 'user1' })
+
+    await populateCurrentPrisoner(prisonerSearchService)(req, res, next)
+
+    expect(next).toHaveBeenCalledTimes(1)
+    expect(next).toHaveBeenCalledWith(notFound)
+  })
 })
