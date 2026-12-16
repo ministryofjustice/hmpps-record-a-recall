@@ -182,10 +182,5 @@ export default {
     ),
     digitalPrisonServices: get('DIGITAL_PRISON_SERVICES_URL', 'http://127.0.0.1:3000/dps', requiredInProduction),
   },
-  featureToggles: {
-    ftr56: get('FTR_56_ENABLED', 'false'),
-    checkAutomaticSentenceFix: get('FEATURES_CHECK_AUTOMATIC_SENTENCE_FIX', false, requiredInProduction) === 'true',
-    chargeValue: get('FEATURES_CHARGE_VALUE', false, requiredInProduction) === 'true',
-  },
   appInsightsConnectionString: get('APPLICATIONINSIGHTS_CONNECTION_STRING', '', requiredInProduction),
 }

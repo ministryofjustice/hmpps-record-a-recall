@@ -6,7 +6,6 @@ import { RecallJourney } from '../../../@types/journeys'
 import CalculateReleaseDatesService from '../../../services/calculateReleaseDatesService'
 import { Page } from '../../../services/auditService'
 import RecallService from '../../../services/recallService'
-import config from '../../../config'
 import OtherServiceUrls from '../../otherServiceUrls'
 
 export default class StartCreateRecallJourneyController implements Controller {
@@ -29,7 +28,7 @@ export default class StartCreateRecallJourneyController implements Controller {
 
     // Fix the 'many charges' NOMIS data issue on the start of the create journey, this fixes for all court cases related to the prisoner
     const fixManyChargesResponse = await this.recallService.fixManyCharges(nomsId, username)
-    if (config.featureToggles.checkAutomaticSentenceFix && fixManyChargesResponse.anyConsecutiveToFixes) {
+    if (fixManyChargesResponse.anyConsecutiveToFixes) {
       return res.redirect(OtherServiceUrls.rasCheckAutomaticSentenceFixes(nomsId))
     }
 
