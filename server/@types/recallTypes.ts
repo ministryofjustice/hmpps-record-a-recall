@@ -1,4 +1,3 @@
-import config from '../config'
 import { RecallableCourtCaseSentence, Recall } from './remandAndSentencingApi'
 
 export type ApiRecallType = Recall['recallType']

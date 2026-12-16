@@ -6,7 +6,6 @@ import { RecallJourney } from '../../../@types/journeys'
 import CalculateReleaseDatesService from '../../../services/calculateReleaseDatesService'
 import { Page } from '../../../services/auditService'
 import RecallService from '../../../services/recallService'
-import config from '../../../config'
 import OtherServiceUrls from '../../otherServiceUrls'
 
 export default class StartCreateRecallJourneyController implements Controller {
