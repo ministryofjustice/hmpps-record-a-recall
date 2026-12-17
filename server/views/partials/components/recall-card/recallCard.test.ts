@@ -416,9 +416,7 @@ describe('Tests for recall card component', () => {
     expect(minimumOffenceCard.find('dt:contains("Committed on")').next().text().trim()).toStrictEqual('Not entered')
     expect(minimumOffenceCard.find('dt:contains("Sentence type")').next().text().trim()).toStrictEqual('Not entered')
     expect(minimumOffenceCard.find('dt:contains("Sentence date")').next().text().trim()).toStrictEqual('Not entered')
-    expect(minimumOffenceCard.find('dt:contains("Sentence length")').next().text().trim()).toStrictEqual(
-      '0 years  0 months 0 weeks 0 days',
-    )
+    expect(minimumOffenceCard.find('dt:contains("Sentence length")').next().text().trim()).toStrictEqual('Not entered')
     expect(minimumOffenceCard.find('dt:contains("Consecutive or concurrent")').next().text().trim()).toStrictEqual(
       'Forthwith',
     )
